@@ -19,17 +19,22 @@ export default function Progress() {
   useEffect(() => {
     supabase
       .from('sets')
-      .select('exercise_id, exercises(name, muscle_group)')
+      .select('exercise_id, created_at, exercises(name, muscle_group)')
       .not('exercise_id', 'is', null)
+      .order('created_at', { ascending: false })
       .then(({ data }) => {
         if (!data) return
+        // preserve insertion order (most-recent-first) for auto-select, then sort by name for display
         const seen = new Map()
         data.forEach(r => {
           if (!seen.has(r.exercise_id) && r.exercises) {
             seen.set(r.exercise_id, { id: r.exercise_id, name: r.exercises.name, group: r.exercises.muscle_group })
           }
         })
-        setUsedExercises([...seen.values()].sort((a, b) => a.name.localeCompare(b.name)))
+        const list = [...seen.values()]
+        const mostRecent = list[0]
+        setUsedExercises(list.sort((a, b) => a.name.localeCompare(b.name)))
+        if (mostRecent) loadChart(mostRecent.id)
       })
 
     loadWeeklyVolume()
