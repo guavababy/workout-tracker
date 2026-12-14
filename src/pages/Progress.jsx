@@ -90,10 +90,11 @@ export default function Progress() {
 
     const { data } = await supabase
       .from('sets')
-      .select('weight, reps, completed, workout_exercises!inner(workouts!inner(started_at))')
+      .select('weight, reps, workout_exercises!inner(workouts!inner(started_at))')
       .eq('exercise_id', exerciseId)
-      .eq('completed', true)
       .not('weight', 'is', null)
+      .not('reps', 'is', null)
+      .gt('reps', 0)
 
     if (!data || data.length === 0) {
       setChartData([])
