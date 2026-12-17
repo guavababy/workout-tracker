@@ -223,7 +223,7 @@ export default function WorkoutDetail() {
 
       {showDeleteConfirm && (
         <div className="fixed inset-0 bg-black/70 z-50 flex items-end">
-          <div className="bg-zinc-900 w-full rounded-t-3xl p-6 max-w-lg mx-auto">
+          <div className="bg-zinc-900 w-full rounded-t-3xl p-6 max-w-lg mx-auto" style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}>
             <h3 className="font-semibold text-lg mb-1">Delete Workout?</h3>
             <p className="text-zinc-400 text-sm mb-6">This can't be undone.</p>
             <div className="space-y-3">

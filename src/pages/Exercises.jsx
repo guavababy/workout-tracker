@@ -180,7 +180,7 @@ export default function Exercises() {
               </div>
             </div>
 
-            <div className="px-4 py-4 border-t border-zinc-800">
+            <div className="px-4 py-4 border-t border-zinc-800" style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
               <button
                 onClick={saveExercise}
                 disabled={!newName.trim() || saving}
