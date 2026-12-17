@@ -367,7 +367,7 @@ export default function ActiveWorkout() {
         </div>
       )}
 
-      <div className="px-4 py-4 space-y-4 pb-36">
+      <div className="px-4 py-4 space-y-4 pb-56">
         {exercises.length === 0 && (
           <p className="text-center text-zinc-700 text-sm py-10">
             Tap "Add Exercise" to get started
@@ -402,7 +402,7 @@ export default function ActiveWorkout() {
       </div>
 
       {/* Bottom action bar */}
-      <div className="fixed bottom-16 inset-x-0 px-4 py-3 bg-black border-t border-zinc-900 flex gap-3 max-w-lg mx-auto">
+      <div className="fixed inset-x-0 px-4 py-3 bg-black border-t border-zinc-900 flex gap-3 max-w-lg mx-auto" style={{ bottom: 'calc(4rem + env(safe-area-inset-bottom, 0px))' }}>
         <button
           onClick={() => navigate('/')}
           className="flex-1 py-3 bg-zinc-900 text-zinc-400 font-medium rounded-xl text-sm"
